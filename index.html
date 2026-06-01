@@ -21,7 +21,7 @@
         .btn-unfit-active { background-color: #ef4444; color: white; border-color: #ef4444; }
         
         @media print {
-            @page { size: A4 landscape; margin: 12mm 15mm; }
+            @page { size: A4 landscape; margin: 10mm 15mm; }
             body { background: white !important; font-family: 'Segoe UI', 'Calibri', 'Helvetica Neue', sans-serif !important; margin: 0; padding: 0; color: #0f172a; }
             #view-dashboard, #view-form, #view-crew-mgmt, nav, #toast, #modal-detail, #sync-loader { display: none !important; }
             
@@ -32,36 +32,49 @@
                 padding: 0;
             }
             
-            /* Modern Header: Logo Left, Info Right */
+            /* Modern Header: Logo Left, Info Box Right */
             .print-header-container {
                 display: flex;
                 justify-content: space-between;
-                align-items: flex-end;
-                margin-bottom: 15px;
-                border-bottom: 2px solid #e2e8f0;
-                padding-bottom: 12px;
+                align-items: center;
+                margin-bottom: 12px;
+                gap: 20px;
             }
-            .header-logo img { height: 50px; width: auto; display: block; object-fit: contain; }
+            .header-logo { flex: 0 0 auto; }
+            .header-logo img { height: 45px; width: auto; display: block; object-fit: contain; }
 
+            /* Professional Info Bar Styling */
             .flight-info-grid {
-                display: grid;
-                grid-template-columns: repeat(3, auto);
-                gap: 10px 40px;
-                font-size: 10pt;
-                text-align: left;
+                display: flex;
+                flex: 1;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                overflow: hidden;
+                background-color: #f8fafc !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
-            .flight-info-item { display: flex; flex-direction: column; }
-            .flight-info-label { font-size: 7.5pt; text-transform: uppercase; color: #64748b; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 2px; }
-            .flight-info-value { font-size: 11pt; font-weight: bold; color: #0f172a; }
+            .flight-info-item { 
+                flex: 1; 
+                padding: 8px 12px; 
+                border-right: 1px solid #cbd5e1; 
+                display: flex; 
+                flex-direction: column; 
+                justify-content: center; 
+            }
+            .flight-info-item:last-child { border-right: none; }
+            .flight-info-label { font-size: 6.5pt; text-transform: uppercase; color: #64748b; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 2px; }
+            .flight-info-value { font-size: 10pt; font-weight: 900; color: #0f172a; }
             
             /* Modern Table */
-            table { width: 100%; border-collapse: collapse; table-layout: auto !important; margin-bottom: 15px; }
+            table { width: 100%; border-collapse: collapse; table-layout: auto !important; margin-bottom: 12px; }
             th, td { 
                 border: 1px solid #cbd5e1; 
-                padding: 7px 8px; 
-                font-size: 9.5pt !important; 
+                padding: 6px 8px; 
+                font-size: 9pt !important; 
                 text-align: center; 
                 overflow: hidden;
+                height: 28px;
             }
             
             /* Dark Slate Main Title */
@@ -71,8 +84,8 @@
                 font-weight: 800;
                 text-transform: uppercase;
                 letter-spacing: 3px;
-                padding: 10px !important;
-                font-size: 12pt !important;
+                padding: 8px !important;
+                font-size: 11pt !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
                 border-color: #1e293b !important;
@@ -83,7 +96,7 @@
                 background-color: #f1f5f9 !important; 
                 color: #334155 !important;
                 font-weight: 800;
-                font-size: 8pt !important;
+                font-size: 7.5pt !important;
                 text-transform: uppercase;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
@@ -98,8 +111,7 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: stretch;
-                gap: 20px;
-                margin-top: 5px;
+                gap: 15px;
                 page-break-inside: avoid;
             }
             .note-box { 
@@ -107,21 +119,21 @@
                 background-color: #f8fafc !important;
                 border: 1px solid #e2e8f0;
                 border-radius: 8px;
-                padding: 12px;
+                padding: 10px 12px;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
-            .note-box-title { font-size: 8pt; font-weight: 800; color: #64748b; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px; }
-            #pr-note { font-size: 10pt; font-style: italic; color: #334155; min-height: 40px; }
+            .note-box-title { font-size: 7.5pt; font-weight: 800; color: #64748b; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.5px; }
+            #pr-note { font-size: 9.5pt; font-style: italic; color: #334155; min-height: 35px; }
             
-            .signature-area { width: 250px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
-            .signature-title { font-size: 8pt; color: #64748b; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
-            .signature-img-box { height: 75px; display: flex; align-items: center; justify-content: center; margin: 5px 0; width: 100%; }
+            .signature-area { width: 220px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+            .signature-title { font-size: 7.5pt; color: #64748b; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+            .signature-img-box { height: 60px; display: flex; align-items: center; justify-content: center; margin: 4px 0; width: 100%; }
             .signature-img-box img { max-height: 100%; max-width: 100%; object-fit: contain; }
-            #pr-sign-name { font-weight: 800; font-size: 10.5pt; text-decoration: underline; margin-top: auto; color: #0f172a; }
+            #pr-sign-name { font-weight: 800; font-size: 10pt; text-decoration: underline; margin-top: auto; color: #0f172a; }
             
             /* Footer Nomor Form */
-            .pr-footer-number { margin-top: 15px; font-size: 7.5pt; font-weight: 800; text-align: right; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 6px; letter-spacing: 1px; }
+            .pr-footer-number { margin-top: 10px; font-size: 7pt; font-weight: 800; text-align: right; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 4px; letter-spacing: 1px; }
         }
 
         #print-area { display: none; }
@@ -684,13 +696,15 @@
                         <td align="center" class="col-shrink">${c.total}</td>
                         <td align="center" class="col-shrink">${c.bp}</td>
                         <td align="center" class="col-shrink">${c.alcohol}</td>
-                        <td align="center" class="col-shrink">${c.health}</td>`; // REMARKS otomatis diisi FIT/UNFIT
+                        <td align="center" class="col-shrink">${c.health}</td>`;
                     b.appendChild(tr); 
                 }); 
-                for(let i=0; i<(7 - r.crew.length); i++) { 
+                
+                // Pastikan selalu ada 6 baris agar rapi dan pas 1 halaman
+                const maxRows = 6;
+                for(let i = r.crew.length; i < maxRows; i++) { 
                     let tr = document.createElement('tr'); 
-                    tr.style.height='22px'; 
-                    tr.innerHTML = `<td align="center">${r.crew.length+i+1}.</td><td class="col-crew-name"></td> ${'<td class="col-shrink"></td>'.repeat(10)}`; 
+                    tr.innerHTML = `<td align="center">${i+1}.</td><td class="col-crew-name"></td> ${'<td class="col-shrink"></td>'.repeat(10)}`; 
                     b.appendChild(tr); 
                 }
             }
